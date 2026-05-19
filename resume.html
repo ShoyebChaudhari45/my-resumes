@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shoyeb Chaudhari — Android Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 11px;
+    color: #000;
+    background: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* ── PRINT BUTTON ── */
+  .print-btn {
+    display: block;
+    margin: 12px auto 10px;
+    padding: 10px 32px;
+    background: #1a1a1a;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    width: fit-content;
+  }
+  .print-btn:hover { background: #333; }
+
+  /* ── PAGE ── */
+  .page {
+    width: 210mm;
+    height: 297mm;
+    margin: 0 auto;
+    padding: 8mm 12mm 7mm 12mm;
+    background: #fff;
+    overflow: hidden;
+  }
+
+  /* ── HEADER ── */
+  .header { text-align: center; margin-bottom: 4px; }
+
+  .header h1 {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    margin-bottom: 2px;
+  }
+
+  .contact-line {
+    font-size: 10.5px;
+    color: #222;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2px 7px;
+    line-height: 1.5;
+  }
+
+  .contact-line span { display: inline-flex; align-items: center; }
+  .contact-line .sep { color: #bbb; }
+
+  /* keyword highlight */
+  .kw { font-weight: 700; }
+
+  /* ── SECTION ── */
+  .section { margin-top: 5px; }
+
+  .section-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    border-bottom: 1.5px solid #000;
+    padding-bottom: 1.5px;
+    margin-bottom: 4px;
+  }
+
+  /* ── SUMMARY ── */
+  .summary-text {
+    font-size: 10.5px;
+    line-height: 1.55;
+    color: #111;
+  }
+
+  /* ── SKILLS ── */
+  .skills-table { width: 100%; border-collapse: collapse; }
+  .skills-table tr td {
+    font-size: 10.5px;
+    line-height: 1.5;
+    vertical-align: top;
+    padding: 1px 0;
+  }
+  .skills-table tr td:first-child {
+    font-weight: 600;
+    width: 36mm;
+    padding-right: 5px;
+    white-space: nowrap;
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-block { margin-bottom: 4px; }
+
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .exp-title { font-size: 11.5px; font-weight: 700; }
+  .exp-date  { font-size: 10px; color: #333; white-space: nowrap; }
+
+  ul.bullets { list-style: disc; padding-left: 13px; }
+  ul.bullets li {
+    font-size: 10.5px;
+    line-height: 1.5;
+    color: #111;
+    margin-bottom: 1px;
+  }
+
+  /* ── PROJECTS ── */
+  .project-block { margin-bottom: 5px; }
+
+  .project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 1px;
+  }
+
+  .project-name   { font-size: 11px; font-weight: 700; }
+  .project-status { font-size: 10px; color: #555; font-style: italic; white-space: nowrap; }
+  .project-stack  { font-size: 10px; color: #444; margin-bottom: 1px; }
+  .project-github { font-size: 10px; color: #444; margin-top: 1px; }
+
+  /* ── EDUCATION ── */
+  .edu-block {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 2px;
+    flex-wrap: wrap;
+  }
+  .edu-left  { flex: 1; }
+  .edu-school { font-size: 11px; font-weight: 600; }
+  .edu-degree { font-size: 10.5px; color: #222; }
+  .edu-right  { font-size: 10.5px; color: #333; white-space: nowrap; }
+
+  /* ── CERT ── */
+  .cert-item {
+    font-size: 10.5px;
+    line-height: 1.5;
+    padding-left: 12px;
+    position: relative;
+    margin-bottom: 1.5px;
+  }
+  .cert-item::before { content: '•'; position: absolute; left: 3px; }
+
+  /* ── PRINT ── */
+  @media print {
+    html, body { margin: 0; padding: 0; background: white; }
+    .print-btn  { display: none; }
+    .page { box-shadow: none; margin: 0; overflow: visible; }
+    @page { size: A4; margin: 0; }
+  }
+
+  @media screen {
+    body { background: #d8d8d8; padding: 8px 0 20px; }
+    .page { box-shadow: 0 4px 28px rgba(0,0,0,0.18); }
+  }
+</style>
+</head>
+<body>
+
+<!-- PRINT BUTTON -->
+<button class="print-btn" onclick="window.print()">🖨️ Save as PDF / Print</button>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>Shoyeb Chaudhari</h1>
+    <div class="contact-line">
+      <span>chaudharishoyeb@gmail.com</span>
+      <span class="sep">|</span>
+      <span>+91-7499601744</span>
+      <span class="sep">|</span>
+      <span>linkedin.com/in/shoyeb-chaudhari1</span>
+      <span class="sep">|</span>
+      <span>github.com/ShoyebChaudhari45</span>
+    </div>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="section">
+    <div class="section-title">Professional Summary</div>
+    <p class="summary-text">
+      <span class="kw">Android Developer</span> with experience building scalable mobile applications using <span class="kw">Kotlin</span>, <span class="kw">Java</span>, <span class="kw">Firebase</span>, and <span class="kw">REST APIs</span>. Hands-on exposure to <span class="kw">AI-integrated systems</span>, <span class="kw">media streaming</span>, <span class="kw">payment gateway integration</span>, and backend deployment. Built multiple real-world Android applications focused on performance, usability, and reliability.
+    </p>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="section">
+    <div class="section-title">Technical Skills</div>
+    <table class="skills-table">
+      <tr>
+        <td>Languages:</td>
+        <td><span class="kw">Kotlin</span>, <span class="kw">Java</span>, Python, SQL</td>
+      </tr>
+      <tr>
+        <td>Android:</td>
+        <td><span class="kw">Android SDK</span>, <span class="kw">Retrofit</span>, <span class="kw">Firebase</span>, <span class="kw">ExoPlayer</span>, <span class="kw">RecyclerView</span>, <span class="kw">Razorpay SDK</span>, Maps API, FCM, <span class="kw">ViewBinding</span>, <span class="kw">Navigation Component</span>, MVVM, LiveData, ViewModel</td>
+      </tr>
+      <tr>
+        <td>Databases:</td>
+        <td><span class="kw">SQLite</span>, <span class="kw">Firebase Firestore</span>, MongoDB, MySQL</td>
+      </tr>
+      <tr>
+        <td>Tools &amp; DevOps:</td>
+        <td><span class="kw">Android Studio</span>, <span class="kw">Git &amp; GitHub</span>, Docker, Nginx, Linux VPS, Postman</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <div class="section">
+    <div class="section-title">Experience</div>
+
+    <div class="exp-block">
+      <div class="exp-header">
+        <span class="exp-title">Associate Developer Intern, Idyllic Services Pvt. Ltd.</span>
+        <span class="exp-date">Jan 2026 – Present | Onsite</span>
+      </div>
+      <ul class="bullets">
+        <li>Built candidate matching pipeline using <span class="kw">GPT-4.1</span> and <span class="kw">vector search</span> (MongoDB, Qdrant); scaled to <span class="kw">15,000+ records</span>.</li>
+        <li>Reduced LLM response latency via <span class="kw">semantic caching</span> and built AI interview module with <span class="kw">speech recognition</span> and face detection.</li>
+        <li>Developed <span class="kw">RIS Admin</span> as both a web app and <span class="kw">Android app</span>; deployed 10+ apps on <span class="kw">Linux VPS</span> using <span class="kw">Docker</span> and <span class="kw">Nginx</span>.</li>
+      </ul>
+    </div>
+
+    <div class="exp-block">
+      <div class="exp-header">
+        <span class="exp-title">Android Developer Intern, Mountreach Solutions</span>
+        <span class="exp-date">June 2025 – Dec 2025 | Remote</span>
+      </div>
+      <ul class="bullets">
+        <li>Built <span class="kw">Android apps</span> in <span class="kw">Java</span> and <span class="kw">Firebase</span> with modular architecture; integrated <span class="kw">REST APIs</span> for auth and location services.</li>
+        <li>Restructured <span class="kw">RecyclerView</span> adapters and reduced database reads by <span class="kw">32%</span>; implemented <span class="kw">offline sync</span> and session management.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="section">
+    <div class="section-title">Key Projects</div>
+
+    <div class="project-block">
+      <div class="project-header">
+        <span class="project-name">SwarConnect India: Music Learning Android App</span>
+        <span class="project-status">Ongoing Personal Project</span>
+      </div>
+      <div class="project-stack">Kotlin · Retrofit · ExoPlayer · Razorpay · Laravel Sanctum · ViewBinding · Navigation Component</div>
+      <ul class="bullets" style="margin-top:1px;">
+        <li>Dual-role platform (Academy &amp; Student) with <span class="kw">OTP auth</span>, course management, and separate dashboards.</li>
+        <li>Custom <span class="kw">ExoPlayer</span> with fullscreen, seek controls, and <span class="kw">Bearer-token HLS streaming</span>; <span class="kw">Razorpay</span> with <span class="kw">HMAC-SHA256</span> verification.</li>
+        <li>Foreground notification service with <span class="kw">BootReceiver</span>; localized for <span class="kw">12 Indian languages</span>.</li>
+      </ul>
+      <div class="project-github">GitHub: github.com/ShoyebChaudhari45/SwarConnect-INDIA-</div>
+    </div>
+
+    <div class="project-block">
+      <div class="project-header">
+        <span class="project-name">Safario: Trip Planner App</span>
+      </div>
+      <div class="project-stack">Java · Firebase Auth &amp; Firestore · Google Maps API</div>
+      <ul class="bullets" style="margin-top:1px;">
+        <li>Trip lifecycle app with <span class="kw">live tracking</span>, multi-stop <span class="kw">Maps navigation</span>, ETA, and <span class="kw">Firestore</span> cross-device sync.</li>
+      </ul>
+      <div class="project-github">GitHub: github.com/ShoyebChaudhari45/Safario-Trip-Planner</div>
+    </div>
+
+    <div class="project-block">
+      <div class="project-header">
+        <span class="project-name">SMS Spam Detection App</span>
+      </div>
+      <div class="project-stack">Java · Flask · ML (Scikit-learn) · Retrofit</div>
+      <ul class="bullets" style="margin-top:1px;">
+        <li>Background SMS screening via <span class="kw">ML model</span> on <span class="kw">Flask API</span>; messages classified by confidence score using <span class="kw">Retrofit</span>.</li>
+      </ul>
+      <div class="project-github">GitHub: github.com/ShoyebChaudhari45/SmsSpamDetection-AndroidApp</div>
+    </div>
+
+    <div class="project-block">
+      <div class="project-header">
+        <span class="project-name">Hospital &amp; Blood Donor Finder</span>
+      </div>
+      <div class="project-stack">Java · Google Maps API · XML</div>
+      <ul class="bullets" style="margin-top:1px;">
+        <li>Emergency app locating hospitals and donors via <span class="kw">geolocation</span> with <span class="kw">Maps navigation</span>, ETA, and blood group filtering.</li>
+      </ul>
+      <div class="project-github">GitHub: github.com/ShoyebChaudhari45/Hospital-and-Blood-Donor-System</div>
+    </div>
+
+  </div>
+
+  <!-- EDUCATION -->
+  <div class="section">
+    <div class="section-title">Education</div>
+    <div class="edu-block">
+      <div class="edu-left">
+        <div class="edu-school">CSMSS Chh. Shahu College of Engineering, Chh. Sambhajinagar</div>
+        <div class="edu-degree">B.Tech in Computer Science, CGPA: 7.65/10</div>
+      </div>
+      <div class="edu-right">2023 – 2026</div>
+    </div>
+    <div class="edu-block">
+      <div class="edu-left">
+        <div class="edu-school">Government Polytechnic Jalna</div>
+        <div class="edu-degree">Diploma in Computer Engineering, 83.77%</div>
+      </div>
+      <div class="edu-right">2020 – 2023</div>
+    </div>
+    <div class="edu-block">
+      <div class="edu-left">
+        <div class="edu-school">Saraswati English School, Pimpalgaon Re</div>
+        <div class="edu-degree">SSC, 90.00%</div>
+      </div>
+      <div class="edu-right">2019 – 2020</div>
+    </div>
+  </div>
+
+  <!-- CERTIFICATIONS -->
+  <div class="section">
+    <div class="section-title">Certifications, Achievements &amp; Leadership</div>
+    <div class="cert-item">Oracle Cloud Infrastructure Foundations Associate, Oracle Academy</div>
+    <div class="cert-item">Database Management Systems (DBMS), NPTEL / IIT Kharagpur</div>
+    <div class="cert-item"><strong>Winner, Google TFUG Hackathon 2025:</strong> Built an encrypted Anonymous Confession System using Flask.</div>
+    <div class="cert-item"><strong>Event Manager &amp; Judge, InnoHack 2025:</strong> Managed 100+ participants and evaluated teams across multiple project presentations.</div>
+  </div>
+
+</div>
+</body>
+</html>
